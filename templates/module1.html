@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>What is Smishing?</title>
+<meta name="viewport" content ="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+}
+
+.sidebar {
+    width: 220px;
+    min-height:100vh;
+    height: auto;
+    background: #0a192f;
+    color: white;
+    padding: 20px;
+    position: fixed;
+}
+
+.sidebar h2 {
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin: 15px 0;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.sidebar a:hover {
+    background: #00bcd4;
+}
+
+.container {
+    margin-left: 260px;
+    padding: 40px;
+}
+
+h1 {
+    margin-top: 40px;
+    margin-bottom: 15px;
+}
+
+p {
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.complete-btn {
+    margin-top: 20px;
+    padding: 14px 28px;
+    background: #00bcd4;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.complete-btn:hover {
+    background: #0097a7;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 20px;
+    text-decoration: none;
+    color: #00bcd4;
+    font-weight: bold;
+}
+
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height:100%;
+    background: rgba(0,0,0,0.6);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.popup-btn {
+    background: #00bcd4;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.popup-box {
+    background: #fff !important;
+    opacity: 1 !important;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+@media (max-width: 768px) {
+    body{
+        flex-direction: column;
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height:auto;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: flex-start;
+        padding: 8px 10px;
+    }
+
+    .sidebar h2 {
+        display: none;
+    }
+
+    .sidebar a {
+        margin: 0px;
+        padding: 6px;
+        font-size: 12px;
+    }
+
+    .container {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .module-box {
+        font-size: 14px;
+    }
+
+    .continue-btn {
+        width: 100%;
+        text-align: center;
+        padding: 15px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>Menu</h2>
+    <a href="/">Home</a>
+    <a href="/progress">My Progress</a>
+    <a href="/startpage">Modules</a>
+    <a href="/detector">SMS Detector</a>
+
+</div>
+
+<div class="container">
+
+<a href="/startpage" class="back">← Back to Dashboard</a>
+
+
+<h1>What is Smishing</h1>
+
+<p>
+   Smishing, also known as SMS Phishing, is a form of social engineering cyber-attack in which criminals send fraudulent SMS (Short Message Service) or text messages to deceive individuals into revealing sensitive information, clicking malicious links, or even sending money. The term “smishing” is a combination of “SMS” and “phishing”. These messages are often designed to appear as though they originate from trusted organisations, such as banks, delivery services, or government services.
+
+</p>
+
+<p>
+
+    Smishing is commonly used to facilitate identity theft by exploiting human behaviour and trust rather than relying just on technical vulnerabilities. Attackers often create a sense of urgency or fear, such as a warning of suspicious account activity or missed deliveries to pressure individuals into acting quickly without carefully analysing the message. As a result, victims may unknowingly compromise their own security by providing personal or financial information.
+</p>
+
+<h1>Why is Smishing Increasing </h1>
+
+<p> 
+    As mobile technology has grown in popularity, smishing has emerged as a significant form of cybercrime. The rise of Bring Your Own Device (BYOD) policies has increased the use of personal devices in both professional and everyday environments, creating more opportunities for attackers to target individuals.
+</p>
+
+<p>
+    However, smartphones are now commonly used for activities such as banking, communication, and shopping, making individuals a valuable target for cybercriminals. According to Proofpoint’s 2024 State of the Phish report, 75% of organisations experienced smishing attacks in 2023, highlighting the scale and impact of this threat.
+</p>
+
+<h1>Smishing VS Phishing </h1>
+
+<p>
+    Phishing is a type of cyber-attack in which criminals attempt to deceive individuals into revealing sensitive information, such as passwords or financial details, by posing as a trustworthy source. This is commonly carried out through emails that look legitimate but contain malicious attachments or links. In contrast, smishing is a form of phishing that uses SMS text messages rather than email. 
+</p>
+
+<p>   
+    While both phishing and smishing rely on similar social engineering techniques, they differ in how they reach the victim. Smishing messages are often shorter, more direct, and create a stronger sense of immediacy, which increases the likelihood of a rapid response. Phishing emails often contain more detailed content and attachments, making smishing more effective due to the urgency and trust associated with text messages. 
+
+</p>
+
+<h1>How Smishing Works</h1>
+
+<p>
+    Smishing attacks work by following a structured process designed to manipulate victims into taking immediate action. The attack begins when cybercriminals send fraudulent text messages that appear to come from a legitimate or trusted sources. These messages often use spoofed phone numbers or sender IDs to enhance their credibility.
+</p>
+
+<p>
+    The message usually contains a call to action, such as calling a phone number, clicking a link, or replying directly to the message. If victims click on the link, they are often redirected to a fake website that closely resembles a legitimate one. The websites are designed to capture sensitive information like login credentials, banking details, or one-time passcodes, which attackers can use to gain access to accounts. When users click on the link, it can result in malicious software being downloaded onto the user's device without their knowledge.
+</p>
+
+<p>
+    Alternatively, if the victim calls the number provided, they may be connected to a scammer posing as a legitimate organisation. The attacker will attempt to gain trust and extract personal or financial information through asking personal questions. Once this information is obtained, it can be used for fraudulent activities such as unauthorised transactions, accessing secure account, or identity theft.
+</p>
+
+<p>
+    Smishing is particularly effective because it exploits psychological factors such as trust, urgency and fear. Text messages are typically more personal and immediate than emails, which increases the likelihood that recipients will respond quickly without verifying the message's authenticity. The combination of technical deception and human manipulation makes smishing a highly successful form of cyberattack.
+</p>
+
+<p> <br><strong> The diagram below illustrates how a smishing attacks works: </strong> </p>
+<div style="text-align: center; margin: 30px 0;">
+<img src="{{ url_for('static', filename='images/Presentation.png') }}" style="width:100%; max-width:100%; height:auto;">    
+    <p style ="font-size: 14px; color: grey;">
+        Figure 1: Smishing attack process
+    </p>
+</div>
+
+<h1>Why is Smishing Dangerous</h1>
+
+<p>
+    Smishing poses a significant cybersecurity threat due to its potential to result in severe personal and financial compromise. By successfully tricking individuals into revealing sensitive information, attackers can gain access to bank accounts, email accounts, and other secure systems. This results in unauthorised transactions, loss of personal data and identity theft.
+</p>
+
+<p>
+    Smishing can also lead to malware being installed on a device. This malware may monitor user activity, steal information, or give attackers ongoing access with the user’s knowledge.
+Smishing does not only affect individuals, but it also impacts organisations. If an employee’s device is compromised, attackers may gain access to company systems, potentially leading to data breaches, financial losses, and violations of data protection regulations such as GDPR.
+
+</p>
+
+<p> Victims may not realise they have been targeted until after the damage is done. This delay can make it more difficult to recover lost information or stop further harm. This makes smishing a serious threat because it can cause both immediate and long-term damage, affecting finances, security and personal privacy.</p>
+
+<h1>Why Smishing is So Effective</h1>
+
+<p>
+    Smishing is highly effective because its purpose is to take advantage of human behaviour rather than technical systems. Individuals are more likely to trust text messages, especially when they appear to come from familiar or reputable organisations.
+</p>
+
+<p>
+    A key factor in the success of smishing attacks is the use of urgency, encouraging rapid decision-making without verification. Messages are designed to make the situation seem time sensitive, encouraging quick decisions without thinking or verifying the message. This reduces the likelihood of individuals questioning the authenticity of the message.
+</p>
+
+<p>
+    Smishing messages are typically short and direct, making it more difficult for users to identify warning signs. In some cases, attackers personalise messages using basic information, increasing their credibility and relevance.
+</p>
+
+<p>
+    With the widespread use of smartphones, individuals frequently check and respond to messages throughout the day, further increasing the effectiveness of smishing attacks. Despite built-in security features, devices cannot protect users who willingly share sensitive information, highlighting the importance of user awareness.
+</p>
+<p>
+    Understanding how smishing attacks operate is essential in the development of detection systems. The characteristics identified in this module, such as urgency, malicious links, and impersonation, directly informed the feature selection and rule-based enhancements used within the proposed smishing detection tool.
+</p>
+</p>
+
+<div id="completePopup" class="popup-overlay" style="display: none;">
+    <div class ="popup-box">
+        <h2>Module Completed!</h2>
+        <button onclick="closeCompletePopup()" class="popup-btn">Continue</button>
+    </div>
+</div>
+
+<button class ="complete-btn" onclick="completeModule(0)">
+    Mark as Complete
+</button>
+</div>
+
+
+<script>
+
+function completeModule(index) {
+    let progress = JSON.parse(localStorage.getItem("progress")) || [0,0,0,0];
+
+    progress[index] = 100;
+
+    localStorage.setItem("progress", JSON.stringify(progress));
+
+    showCompletePopup();
+}
+function showCompletePopup() {
+    document.getElementById("completePopup").style.display = "flex";
+}
+
+function closeCompletePopup() {
+    document.getElementById("completePopup").style.display = "none";
+
+    window.location.href = "/startpage";
+}
+
+</script>
+
+</body>
+</html>

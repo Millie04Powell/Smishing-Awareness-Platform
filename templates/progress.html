@@ -1,0 +1,327 @@
+<!DOCType html>
+<html>
+    <head>
+        <title>My Progress</title>
+        <meta name="viewport" content ="width=device-width, initial-scale=1.0">
+
+<style> 
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f5f7fa;
+        display: flex;
+ }
+
+ .sidebar {
+    width: 220px;
+    height: 100vh;
+    background: #0a192f;
+    color: white;
+    padding: 20px;
+    position: fixed;
+ }
+
+ .sidebar h2 {
+    margin-bottom: 30px;
+ }
+
+ .sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin: 15px 0;
+    padding: 10px;
+    border-radius: 6px;
+ }
+
+    .container {
+        margin-left: 260px;
+        padding: 40px;
+        width: calc(100% - 260px);
+    }
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    .progress-bar {
+        width: 100%;
+        height: 15px;
+        background: #ddd;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 30px;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(to right, #00bcd4, #0097a7);
+        width: 0;
+    }
+
+    #progressText {
+        font-weight: bold;
+        margin-top: 10px;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-bottom: 40px;
+    }
+
+    .stat-box  {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .level-badge {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        background: #e3f2fd;
+        color: #1976d2;
+        margin-top: 8px;
+    }
+
+    .module-box {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        border-left: 6px solid #ddd;
+    }
+
+.completed {border-left: 6px solid green;}
+.in-progress {border-left: 6px solid orange;}
+.not-started {border-left: 6px solid grey}
+
+.continue-btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 30px;
+    background: #00bcd4;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.continue-btn:hover{
+    background: #0097a7;
+
+}
+
+@media (max-width: 768px) {
+    body{
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height:auto;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: flex-start;
+        padding: 8px 10px;
+    }
+
+    .sidebar h2 {
+        display: none;
+    }
+
+    .sidebar a {
+        margin: 5px;
+        padding: 6px;
+        font-size: 12px;
+    }
+
+    .container {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .module-box {
+        font-size: 14px;
+    }
+
+    .continue-btn {
+        width: 100%;
+        text-align: center;
+        padding: 15px;
+    }
+}
+ </style>
+    </head>
+
+    <body>
+<div class="sidebar">
+    <h2>Menu</h2>
+    <a href="/">Home</a>
+    <a href="/progress">My Progress</a>
+    <a href="/startpage">Modules</a>
+    <a href="/detector">SMS Detector</a>
+</div>
+ 
+<div class="container">
+    <h1> Your Progress</h1>
+
+    <div class="progress-bar">
+        <div class="progress-fill" id="overallProgress"></div>
+    </div>
+
+    <p id="progressText">0% Complete</p>
+
+    <div class="stats">
+        <div class="stat-box">
+            <h3 id="modulesCompleted">0</h3>
+            <p> Modules Completed </p>
+        </div>
+
+        <div class="stat-box">
+            <h3 id="prequizScore">0%</h3>
+            <p>Pre Assessment Score</p>
+        </div>
+
+        <div class="stat-box">
+            <h3 id="messagesAnalysed">0</h3>
+            <p>Messages Analysed</p>
+        </div>
+
+        <div class="stat-box">
+            <h3 id="level">Beginner</h3>
+            <p> Awareness Level</p>
+        </div>
+
+        <div class="stat-box">
+            <h3 id="quizScore">0%</h3>
+            <p>Post Assessment Score</p>
+        </div>
+
+    </div>
+    
+    <h2> Module Progress</h2>
+
+    <div class="module-box" id="module1">Module 1: What is Smishing</div>
+    <div class="module-box" id="module2">Module 2: Attacker Techniques</div>
+    <div class="module-box" id="module3">Module 3: Identify Messages</div>
+    <div class="module-box" id="module4">Module 4: Respond to Attacks</div>
+
+    <a href = "/startpage" class="continue-btn">Continue Learning</a>
+
+</div>
+
+<script>
+
+window.onload = function () {
+
+    let analysed = localStorage.getItem("messagesAnalysed") || 0;
+    document.getElementById("messagesAnalysed").innerText = analysed;
+
+     let prequizScore = localStorage.getItem("prequizScore");
+
+    let preScore = parseInt(localStorage.getItem("prequizScore"));
+    let finalScore = parseInt(localStorage.getItem("quizScore"));
+
+if(!isNaN(preScore)){
+
+    document.getElementById("prequizScore").innerText = preScore + "%";
+
+    if(preScore >= 80){
+        document.getElementById("prequizScore").style.color = "green";
+    }
+    else if(preScore >= 50){
+        document.getElementById("prequizScore").style.color = "orange";
+    }
+    else{
+        document.getElementById("prequizScore").style.color = "red";
+    }
+
+}else{
+    document.getElementById("prequizScore").innerText = "Not Taken";
+}
+
+if(!isNaN(finalScore)){
+
+    document.getElementById("quizScore").innerText = finalScore + "%";
+
+    if(finalScore >= 80){
+        document.getElementById("quizScore").style.color = "green";
+    }
+    else if(finalScore >= 50){
+        document.getElementById("quizScore").style.color = "orange";
+    }
+    else{
+        document.getElementById("quizScore").style.color = "red";
+    }
+
+}else{
+    document.getElementById("quizScore").innerText = "Not Taken";
+}
+
+let progress = JSON.parse(localStorage.getItem("progress")) || [0,0,0,0];
+let completed = progress.filter(p => p ===100). length;
+
+let level = "Beginner";
+if (completed >= 2) level = "Intermediate";
+if (completed === 4) level = "Expert";
+
+document.getElementById("level").innerText = level;
+document.getElementById("modulesCompleted").innerText = completed;
+
+    let total = progress.reduce((a, b) => a + b, 0);
+    let overall = total / progress.length;
+
+    document.getElementById("overallProgress").style.width = overall + "%";
+    document.getElementById("progressText").innerText = Math.round(overall) + "% Complete";
+
+    function updateModule(id, title,value, link) {
+        let el = document.getElementById(id);
+
+        let status ="Not Started";
+        let icon = "○";
+
+        if (value === 100) {
+            el.classList.add("completed");
+            status = "Completed";
+            icon = "✓";
+        } else if (value > 0) {
+            el.classList.add("in-progress");
+            status = "In Progress";
+            icon = "⏳";
+        } else {
+            el.classList.add("not-started");
+        }
+
+         el.innerHTML = `
+            <a href="${link}" style="text-decoration: none; color: inherit;">
+                <strong>${title}</strong><br>
+                ${icon} ${value}% - ${status}
+        </a>
+    `;
+}
+    
+    updateModule("module1", "Module 1: What is Smishing", progress[0],"/module1");
+    updateModule("module2", "Module 2: Attacker Technqiues", progress[1],"/module2");
+    updateModule("module3", "Module 3: Identify Messages", progress[2],"/module3");
+    updateModule("module4", "Module 4: Respond to Attacks", progress[3],"/module4");
+
+};
+
+
+</script>
+</body>
+</html>

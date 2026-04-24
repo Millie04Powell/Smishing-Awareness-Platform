@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Smishing Attack Techniques</title>
+<meta name="viewport" content ="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    display: flex;
+    font-size: 16px;
+}
+
+.sidebar {
+    width: 220px;
+    min-height: 100vh;
+    height: auto;
+    background: #0a192f;
+    color: white;
+    padding: 20px;
+    position: fixed;
+}
+
+.sidebar h2 {
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin: 15px 0;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.sidebar a:hover {
+    background: #00bcd4;
+}
+
+.container {
+    margin-left: 260px;
+    padding: 40px;
+    width: calc(100% - 260px);
+}
+
+h1 {
+    margin-top: 40px;
+    margin-bottom: 15px;
+    font-size: 28px;
+}
+
+p {
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 16px
+}
+
+.complete-btn {
+    margin-top: 20px;
+    padding: 14px 28px;
+    background: #00bcd4;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.complete-btn:hover {
+    background: #0097a7;
+}
+
+
+.accordion-btn {
+    width: 100%;
+    padding: 15px;
+    text-align: left;
+    border: none;
+    cursor: pointer;
+    background: #00bcd4;
+    color: white;
+    font-size: 18px;
+    font-weight: 500;
+    margin-top: 10px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+
+}
+
+.accordion-btn:hover {
+    background: #0097a7;
+    transform: translateY(-2px);
+}
+
+.accordion-content {
+    padding: 15px;
+    display: none;
+    background: #f1f1f1;
+    border-left: 4px solid #00bcd4;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.highlight-box {
+    background: #fff3cd;
+    border-left: 5px solid #ffc107;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height:100%;
+    background: rgba(0,0,0,0.6);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.popup-btn {
+    background: #00bcd4;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.popup-box {
+    background: #fff !important;
+    opacity: 1 !important;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+@media (max-width: 768px) {
+    body{
+        flex-direction: column;
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height:auto;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: flex-start;
+        padding: 8px 10px;
+    }
+
+    .sidebar h2 {
+        display: none;
+    }
+
+    .sidebar a {
+        margin: 0px;
+        padding: 6px;
+        font-size: 12px;
+    }
+
+    .container {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .module-box {
+        font-size: 14px;
+    }
+
+    .continue-btn {
+        width: 100%;
+        text-align: center;
+        padding: 15px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>Menu</h2>
+    <a href="/">Home</a>
+    <a href="/progress">My Progress</a>
+    <a href="/startpage">Modules</a>
+    <a href="/detector">SMS Detector</a>
+
+</div>
+
+<div class="container">
+
+<a href="/startpage" class="back">← Back to Dashboard</a>
+
+    <h1> Smishing Attack Techniques</h1>
+
+<p> 
+    Smishing attacks can take many forms, each one designed to target specific vulnerabilities or influence how individuals react. Cybercriminals carefully write these messages to create a sense of urgency, gain trust, or make users curious, increasing the likelihood that the user will engage with the content.
+</p>
+
+<p>
+    These attacks heavily depend on social engineering techniques, which focus on manipulating human behaviour instead of exploiting technical system weaknesses. Attackers can persuade individuals to act quickly without thinking about whether the message is real or not. This not only plays on their emotions but creates fear, urgency and authority.
+</p>
+
+<p>
+    To gain a deeper understanding of how these attacks operate, it is important to explore the key techniques attackers use to influence user behaviour and encourage engagement with fraudulent messages.
+</p>
+
+<div class="highlight-box">
+     These techniques rely on psychological manipulation rather than technical hacking, making them difficult to detect.
+</div>
+
+
+<h1>Impersonation </h1>
+
+<p>
+    Impersonation is one of the most common techniques used in smishing attacks, where cybercriminals pretend to be a trusted organisation or individual to gain credibility. Attackers can gain trust and lower suspicion by impersonating trusted organisations such as banks, delivery services, or government agencies. This increases the likelihood that individuals will interact with the message, often without verifying whether it is legitimate.
+</p>
+<p>
+        Click to reveal some examples of services that are commonly impersonated :
+
+</p>
+<div class = "accordion">
+
+    <button class="accordion-btn"> Bank Fraud Alerts </button>
+    <div class="accordion-content">
+        Attackers often impersonate banks by sending messages that warn of suspicious activity or account problems. These messages are designed to encourage individuals to click on malicious links or provide sensitive information such as login credentials, verification codes, or financial details.
+    </div>
+
+    <button class="accordion-btn"> Customer Support </button>
+    <div class="accordion-content">
+        Cybercriminals often pose as customer service representatives from well-known companies, claiming there is an issue with an account, subscriptions, or falsely claiming involvement in an accident or unusual activity , or recent transactions. This approach builds trust and increases the chances of individuals following instructions or sharing personal information without realising.
+    </div>
+
+    <button class="accordion-btn"> Family Member</button>
+    <div class="accordion-content">
+        Attackers often pretend to be a family member or close contact in more targeted attacks, claiming they are in urgent need of help. These messages exploit emotional trust and urgency, making victims more likely to respond quickly or send money without verifying the situation.
+    </div>
+
+    <button class="accordion-btn"> Government Agencies</button>
+    <div class="accordion-content">
+        Cybercriminals often impersonate official organisations such as DVLA, NHS or HMRC, often referencing fines, tax refunds, appointments, or legal issues. The use of authority makes these messages more credible, increasing the chances that individuals will act without questioning their legitimacy.
+    </div>
+
+    <button class="accordion-btn"> Delivery Services</button>
+    <div class="accordion-content">
+        Attackers like to impersonate delivery services, claiming that a parcel has been delayed, lost or requires payment or urgent action. These messages are particularly effective because many individuals are expecting deliveries, making them more likely to click on links to track or resolve the issue as soon as possible.
+     </div>
+
+    <button class="accordion-btn"> Account Security Alerts</button>
+    <div class="accordion-content">
+        Cybercriminals tend to impersonate platforms such as Google, Apple or Microsoft, warning users of suspicious login attempts or security breaches. These messages not only create fear but also encourage individuals to act quickly to secure their accounts, often through fraudulent links.
+    </div>
+
+    <button class="accordion-btn"> Payment Requests</button>
+    <div class="accordion-content">
+         Attackers send messages requesting payment for services, subscriptions or outstanding balances. These messages often include threats of penalties or service disruption to pressure individuals into making payments immediately. This can result in financial loss and exposure of sensitive information.
+    </div>
+
+<h1>Urgency + Fear Tactics </h1>
+
+<p>
+    Cybercriminals often use fear and urgency to pressure individuals into making quick decisions without fully considering their actions. These messages are purposely designed to create panic by indicating that immediate action is required to avoid negative consequences, such as financial loss, account suspension or legal action. Attackers reduce the likelihood that individuals will question the legitimacy of the messages as psychological manipulation is employed.
+</p>
+
+<p>
+    The examples show how attackers use urgency and fear to pressure individuals into acting immediately: 
+</p>
+
+<div class = "accordion">
+
+    <button class="accordion-btn"> Bank Alert </button>
+    <div class="accordion-content">
+        “Barclays: Suspicious activity detected on your account. Verify immediately to avoid suspension: bit.ly. /Account-secure-now”
+        </div>
+
+
+    <button class="accordion-btn"> Delivery Threat</button>
+    <div class ="accordion-content">
+        “Royal Mail: Your package has a £2.99 shipping fee, to pay this now visit royal mail- bit.ly/delivery. Pay now to avoid actions being taken if you do not pay this fee.
+    </div>
+
+    <button class="accordion-btn"> Government Scam</button>
+    <div class ="accordion-content">
+        “HMRC: You have an unclaimed tax refund. Claim within 24 hours or it will be forfeited: gov-myrefund-claim.co.uk
+    </div>
+
+    <button class="accordion-btn"> Family Member Scam</button>
+    <div class ="accordion-content">
+        “Hi mum, its Lauren. My phone is on 1% and I am using my friend’s phone. Please can you send me £100 so I can stay somewhere tonight her details are. Love you xx
+        Name – Hollie Thomas
+Sort Code – 00-88-12 
+Account Number – 74575912
+    </div>
+
+<p>
+    This tactic is often a combination of impersonation techniques so that the messages seem more convincing and difficult to identify whether they are legitimate.
+</p>
+
+<h1> Malicious Links </h1>
+<p>
+    Many smishing messages contain malicious links designed to redirect users to fraudulent websites or initiate the download of harmful software. These links are often disguised to look legitimate, making them difficult to identify.
+</p>
+
+<p>
+   Some links are designed to steal sensitive information through fake login pages, while others install malware onto a user’s device without their knowledge. 
+</p>
+
+<div class = "accordion">
+
+
+    <button class="accordion-btn"> What is Malware?</button>
+    <div class ="accordion-content">
+            Malware is malicious software designed to damage devices, disrupt systems, or gain unauthorised access to data. It can be used to steal financial information, monitor user activity, or lock files through attacks such as ransomware and spyware.
+    </div>
+</div>
+<p>
+    Clicking on a malicious link can trigger an automatic download of malware, allowing attackers to access data, control the user’s device remotely, or track activity.
+</p>
+
+ <h1>Rewards and Prize Scams </h1>
+
+ <p>
+    Smishing attackers often use rewards and prize-based messages as a tactic to attract attention and encourage user interaction. These messages often claim that the individual has won a prize, eligible for an exclusive offer or have been selected for a reward.
+ </p>
+
+ <p>
+    This creates curiosity and excitement for individuals, luring them to provide personal information and click the links to see what they have won. Typically, the users must ‘claim’ the reward by entering sensitive details or making a small payment fee.
+ </p>
+
+ <p>
+    In reality, these prizes do not exist, and the aim is to either steal personal information, redirect users to malicious websites or gain financial details.
+ </p>
+
+ <h1> MFA / OTP Code Theft </h1>
+
+ <p>
+    MFA (Multi-Factor Authentication) and OTP (One- Time Passcode) is a technique used in an attempt to gain access to secure accounts by obtaining verification codes sent to a user’s device. These codes are designed for extra security; however, attackers exploit this by tricking individuals into sharing them.
+ </p>
+
+ <p>
+    By successfully obtaining the code, attackers can bypass any security measures and gain unauthorised access to bank accounts, social media accounts, etc.
+     leading to financial loss or identity theft.
+ </p>
+
+ <p>
+    <div class = "accordion">
+
+    <button class="accordion-btn"> Example </button>
+    <div class="accordion-content">
+            "Your verification code is 3854. If this wasn’t you, contact support immediately: bit.ly/securitychecker.com”
+    </div>
+
+ <p> Developing an understanding of common smishing techniques can significantly reduce the risk of being targeted by these attacks. Individuals should treat unexpected messages with caution, confirm their legitimacy through trusted sources, and avoid interacting with unknown links or downloading content from unfamiliar senders. The following section will focus on how to identify suspicious messages and recognise warning signs.</p>
+
+
+<div id="completePopup" class="popup-overlay" style="display: none;">
+    <div class ="popup-box">
+        <h2>Module Completed!</h2>
+        <button onclick="closeCompletePopup()" class="popup-btn">Continue</button>
+    </div>
+</div>
+
+<button class ="complete-btn" onclick="completeModule(1)">
+    Mark as Complete
+</button>
+</div>
+
+<script>
+
+function completeModule(index) {
+    let progress = JSON.parse(localStorage.getItem("progress")) || [0,0,0,0];
+
+    progress[index] = 100;
+
+    localStorage.setItem("progress", JSON.stringify(progress));
+
+    showCompletePopup();
+}
+function showCompletePopup() {
+    document.getElementById("completePopup").style.display = "flex";
+}
+
+function closeCompletePopup() {
+    document.getElementById("completePopup").style.display = "none";
+
+    window.location.href = "/startpage";
+}
+document.querySelectorAll(".accordion-btn").forEach(button => {
+    button.addEventListener("click", function() {
+        let content = this.nextElementSibling;
+
+        if (content.style.display === "block") {
+            content.style.display = "none";
+        } else {
+            content.style.display = "block";
+        }
+    });
+});
+
+</script>
+</div>
+
+</body>
+</html>

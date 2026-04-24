@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Smishing Awareness Platform</title>
+    <meta name="viewport" content ="width=device-width, initial-scale=1.0">
+
+<style>
+
+    html, body {
+    margin: 0;
+    padding: 0;
+}
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: white;
+    }
+
+    .btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #00bcd4;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 16px;
+}
+    
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 40px;
+        background: #0a192f;
+        color: white;
+    }
+
+    .navbar a {
+        color: white;
+        text-decoration: none;
+        margin-left: 20px;
+        font-weight: 500;
+    }
+
+    .hero {
+    background: 
+        linear-gradient(rgba(10, 25, 47, 0.7), rgba(10, 25, 47, 0.7)),
+        url('/static/images/smishing.jpg') no-repeat center;
+    background-size: cover;
+    color: white;
+    min-height: 100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align: center;
+
+}
+
+    .hero h1 {
+        font-size: 42px;
+        margin-bottom: 15px;
+    }
+
+    .hero p {
+        font-size: 18px;
+        max-width: 700px;
+        margin: 0 auto 25px auto;
+        line-height: 1.6;
+    }
+    /* LEARNING SECTION */
+    .learn-section {
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .learn-section h2 {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .learn-section p {
+        color: #555;
+    }
+
+    @media (max-width: 768px) {
+
+        .navbar {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .nav div {
+            margin-top: 10px;
+        }
+
+        .hero {
+            padding: 20px;
+            height: auto;
+        }
+
+        .hero h1 {
+            font-size: 28px;
+        }
+
+        .hero p {
+            font-size: 16px;
+        }
+
+        .btn {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+    <h2>Smishing Awareness Platform</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/detector">Detector</a>
+    </div>
+</div>
+
+<!-- HERO -->
+
+<div class="hero">
+    <h1>Welcome to the Smishing Awareness Platform</h1>
+    <p>
+        This platform is designed to help users understand, identify, and prevent smishing attacks through interactive learning and real-world examples.
+    </p>
+
+<a href="/prequiz" class="btn"> Start Learning </a>
+
+</div>
+
+<!-- LEARNING SECTION -->
+
+<div id="learn" class="learn-section">
+    <h2>Start Your Learning Journey</h2>
+    <p>With the increase advancement of mobile technology, SMS messaging has become one of the most widely used forms of communication worldwide. While this has brought significant benefits for businesses and everyday activities, it has also increased the risk of SMS phishing, commonly known as Smishing.</p>
+    <p>This platform is designed to educate you on understanding smishing, and how to stay safe when using your mobile device.</p>
+</div>
+
+</body>
+</html>

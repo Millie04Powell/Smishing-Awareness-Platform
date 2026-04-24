@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Identify Smishing Messages</title>
+        <meta name="viewport" content ="width=device-width, initial-scale=1.0">
+
+<style>
+   body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    display: flex;
+}
+
+.sidebar {
+    width: 220px;
+    min-height: 100vh;
+    height: auto;
+    background: #0a192f;
+    color: white;
+    padding: 20px;
+    position: fixed;
+}
+
+.sidebar h2 {
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin: 15px 0;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.sidebar a:hover {
+    background: #00bcd4;
+}
+
+.container {
+    margin-left: 260px;
+    padding: 40px;
+    width: calc(100% - 260px);
+}
+
+h1 {
+    margin-top: 40px;
+    margin-bottom: 15px;
+}
+
+p {
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.complete-btn {
+    margin-top: 20px;
+    padding: 14px 28px;
+    background: #00bcd4;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.complete-btn:hover {
+    background: #0097a7;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 20px;
+    text-decoration: none;
+    color: #00bcd4;
+    font-weight: bold;
+}
+
+.accordion-btn {
+     width: 100%;
+    padding: 15px;
+    text-align: left;
+    border: none;
+    cursor: pointer;
+    background: #00bcd4;
+    color: white;
+    font-size: 16px;
+    margin-top: 10px;
+    border-radius: 8px;
+}
+
+.accordion-btn:hover {
+    background: #0097a7;
+ }
+
+.accordion-content {
+    display: none;
+    padding: 15px;
+    background: #f1f1f1;
+    border-left: 4px solid #00bcd4;
+    border-radius: 8px;
+}
+
+    .example-box {
+        background: #ffffff;
+        border-left: 5px solid #ff9800;
+        padding: 15px;
+        margin:20px 0;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+
+    .highligh-box {
+        background: #e3f2fd;
+        border-left: 5px solid #2196f3;
+        padding: 15px;
+        border-radius: 8px;
+        margin-top: 30px;
+    }
+
+    .complete-btn {
+        margin-top: 30px;
+        padding: 14px 28px;
+        background: #00bcd4;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .complete-btn:hover {
+        background: #0097a7;
+    }
+
+    .back {
+        display: inline-block;
+        margin-bottom: 20px;
+        text-decoration: none;
+        color: #00bcd4;
+        font-weight: bold;
+    }
+
+    .image-grid {
+        display:grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+        margin: 40px 0;
+
+        justify-items: center;
+        align-items: start;
+    }
+
+    .image-item {
+        text-align: center;
+    }
+
+    .image-grid img {
+        width: 100%;
+        max-width: 280px;
+        border-radius: 10px;
+    }
+
+    .image-item p {
+        font-size: 13px;
+        color: grey;
+        margin-top: 8px;
+    }
+
+    .highlight-box {
+    background: #e3f2fd;
+    border-left: 5px solid #2196f3;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 30px;
+}
+
+.image-item:hover {
+    transform: scale(1.05);
+    transition:0.3s;
+}
+
+.final-section {
+    margin-top: 40px;
+}
+.advice-box {
+    background: #dce7ef;
+    padding: 20px 25px;
+    border-radius: 12px;
+    border-left: 6px solid #1e88e5;
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 100%;
+
+    overflow-x: auto;
+    white-space: normal;
+    align-items: center;
+    display: flex;
+}
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height:100%;
+    background: rgba(0,0,0,0.6);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.popup-btn {
+    background: #00bcd4;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.popup-box {
+    background: #fff !important;
+    opacity: 1 !important;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+@media (max-width: 768px) {
+    body{
+        flex-direction: column;
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height:auto;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: flex-start;
+        padding: 8px 10px;
+    }
+
+    .sidebar h2 {
+        display: none;
+    }
+
+    .sidebar a {
+        margin: 0px;
+        padding: 6px;
+        font-size: 12px;
+    }
+
+    .container {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .module-box {
+        font-size: 14px;
+    }
+
+    .continue-btn {
+        width: 100%;
+        text-align: center;
+        padding: 15px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>Menu</h2>
+        <a href="/">Home</a>
+        <a href="/progress">My Progress</a>
+        <a href="/startpage">Modules</a>
+        <a href="/detector">SMS Detector</a>
+    </div>
+
+    <div class ="container">
+        
+        <a href="/startpage" class="back">← Back to Dashboard</a>
+
+        <h1> Identify Smishing Messages</h1>
+
+        <p> Smishing messages are designed to manipulate individuals into taking immediate action, such as clicking links, disclosing sensitive information, or making payments. Due to their convincing nature, they can be difficult to identify at first glance. However, recognising common warning signs can help users detect suspicious messages and reduce the risk of falling victim to these attacks.</p>
+
+        <h1> Key Signs </h1>
+
+        <p>Select each section to explore common warning signs used in smishing attacks:</p>
+
+        <button class="accordion-btn">Suspicious Links or Attachments</button>
+        <div class="accordion-content">
+            Messages may contain shortened or unusual URLs that redirect users to fake websites. Although these links may appear legitimate, they often contain unfamiliar domains or minor differences. In some cases, interacting with these links can result in malware being installed on the device.
+        </div>
+
+        <button class="accordion-btn">Generic Greetings</button>
+        <div class="accordion-content">
+            Messages that include vague greetings such as “Dear Customer” or “Dear User” should be treated with caution. Legitimate organisations typically address individuals by their full name, making generic greetings a common indicator of a smishing message.
+        </div>
+
+        <button class="accordion-btn"> Urgency & Pressure</button>
+        <div class="accordion-content">
+            Messages that create instant panic and force quick decisions, such as claiming your account will be suspended, a payment is required, or suspicious activity has been detected. These messages often include phrases such as “immediate action required”, threatening negative consequences or imposing strict deadlines to discourage careful consideration.
+        </div>
+
+        <button class="accordion-btn">Unknown Sender</button>
+        <div class="accordion-content">
+            Messages from unfamiliar numbers or unusual sender IDs should be treated with caution. These numbers are often long or international numbers. Attackers may spoof sender IDs to appear as trusted organisations, making it important to always verify the number before replying.
+        </div>
+
+        <button class="accordion-btn">Requests for Sensitive Information </button>
+        <div class="accordion-content">
+            Messages from legitimate organisations will never request sensitive information such as passwords, banking details, or verification codes via SMS. Any messages asking for this type of information should be considered as suspicious.
+        </div>
+
+        <button class ="accordion-btn">Poor Grammar & Formatting  </button>
+        <div class="accordion-content">
+            Messages often contain spelling mistakes, unusual phrasing, or inconsistent formatting. This often indicates that the message is automated and not from professional or a legitimate source.
+        </div>
+
+        <button class="accordion-btn">Wrong Number Scams </button>
+        <div class="accordion-content">
+            Messages that seem personal, which are ‘intended’ for somebody else. Over time, attackers may build trust before attempting to request money or sensitive information.
+        </div>
+
+        <button class="accordion-btn">Offers That Appear Too Good to Be True </button>
+        <div class="accordion-content">
+            Messages claiming that you have won a prize or are eligible for a reward are often fraudulent. These are designed to encourage users to click links or provide personal information.
+        </div>
+
+    
+<h2> Signs You Have Been Involved in a Smishing Attack</h2>
+
+<p> It's not always obvious when a smishing attack has occurred. However, there are several warning signs that may indicate your information or device has been compromised  </p>
+
+
+<div class="example-box">
+    <p><strong>Account Locked </strong><br>
+         Being unexpectedly locked out of accounts, such as banking, email, or social media, may indicate that login credentials have been compromised.
+    </p>
+</div>
+
+<div class="example-box">
+    <p><strong> Unfamiliar Transactions </strong><br>
+         Unexpected or unauthorised transactions appearing in your bank account indicate fraudulent activity.
+    </p>
+</div>
+
+<div class="example-box">
+    <p><strong>Unexpected Two-Factor Authentication (MFA) </strong><br>
+        Receiving verification codes that you didn’t request may suggest that someone is attempting to access your account. Requests to share these codes should always be treated as a caution.
+        </p>
+</div>
+
+<div class="example-box">
+     <p><strong>Device Becomes Slow</strong><br>
+        Your device becomes slow, battery drains and new apps appear which potentially means malware has been installed.
+        </p>
+    </div>
+
+<div class="example-box">
+    <p><strong> Messages Sent Without Your Knowledge</strong><br>
+        Close contacts receiving unusual messages or links from your phone number that you didn’t send.
+        </p>
+</div>
+
+<h1> Real Smishing Examples</h1>
+<p> The examples demonstrate common smishing messages used by cybercriminals. Each example highlights different techniques such as impersonation, urgency and malicious links.</p>
+
+<div class="image-grid">
+
+    <div class="image-item">
+        <img src="{{ url_for('static', filename='images/Example1.png') }}">
+        <p>Figure 1: Delivery Alert Scam</p>
+    </div>
+
+    <div class="image-item">
+        <img src="{{ url_for('static', filename='images/Example2.png') }}">
+        <p> Figure 2: Family Impersonation Scam</p>
+    </div>
+
+    <div class="image-item">
+        <img src="{{ url_for('static', filename='images/Example3.png') }}">
+        <p> Figure 3: Account Security Scam</p>
+    </div>
+
+    <div class="image-item">
+        <img src="{{ url_for('static', filename='images/Example4.png') }}">
+        <p> Figure 4: Customer Support Scam</p>
+    </div>
+
+    <div class="image-item">
+        <img src="{{ url_for('static', filename='images/Example5.png') }}">
+        <p> Figure 5: Account Scam </p>
+    </div>
+
+    <div class="image-item">
+        <img src="{{ url_for('static', filename='images/Example6.png') }}">
+        <p> Figure 6: Prize Scam</p>
+    </div>
+
+    <div class="image-item">
+        <img src="{{ url_for('static', filename='images/Example7.png') }}">
+        <p> Figure 7: Government Agencies Scam</p>
+    </div>
+
+    <div class="image-item">
+        <img src="{{ url_for('static', filename='images/Example8.png') }}">
+        <p>Figure 8: Bank Alert Scam</p>
+    </div>
+
+</div>
+
+ <div class="final-section">
+
+        <div class="advice-box">
+                    Always STOP and THINK before interacting with messages. If something feels unexpected, urgent, or suspicious, verify through offical sources before taking any action.
+        </div>
+
+<div id="completePopup" class="popup-overlay" style="display: none;">
+    <div class ="popup-box">
+        <h2>Module Completed!</h2>
+        <button onclick="closeCompletePopup()" class="popup-btn">Continue</button>
+    </div>
+</div>
+
+<button class ="complete-btn" onclick="completeModule(2)">
+    Mark as Complete
+</button>
+</div>
+
+<script>
+
+function completeModule(index) {
+    let progress = JSON.parse(localStorage.getItem("progress")) || [0,0,0,0];
+
+    progress[index] = 100;
+
+    localStorage.setItem("progress", JSON.stringify(progress));
+
+    showCompletePopup();
+}
+function showCompletePopup() {
+    document.getElementById("completePopup").style.display = "flex";
+}
+
+function closeCompletePopup() {
+    document.getElementById("completePopup").style.display = "none";
+
+    window.location.href = "/startpage";
+}
+
+document.querySelectorAll(".accordion-btn").forEach(button => {
+    button.addEventListener("click", function() {
+        let content = this.nextElementSibling;
+
+        if (content.style.display === "block") {
+            content.style.display = "none";
+        } else {
+            content.style.display = "block";
+        }
+    });
+});
+
+    </script>
+</body>
+</html>

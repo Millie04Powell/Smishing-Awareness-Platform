@@ -1,0 +1,612 @@
+<!DOCType html>
+<html>
+    <head>
+        <title>Quiz</title>
+        <meta name="viewport" content ="width=device-width, initial-scale=1.0">
+
+<style> 
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f5f7fa;
+        display: flex;
+ }
+
+ .sidebar {
+    width: 220px;
+    min-height: 100vh;
+    height: auto;
+    background: #0a192f;
+    color: white;
+    padding: 20px;
+    position: fixed;
+ }
+
+ .sidebar h2 {
+    margin-bottom: 30px;
+ }
+
+ .sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin: 15px 0;
+    padding: 10px;
+    border-radius: 6px;
+ }
+    .container {
+        margin-left: 268px;
+        width: calc(100% - 280px);
+        padding-top: 40px;
+        box-sizing: border-box;
+    }
+
+    .intro {
+        background: white;
+        width: 700px;
+        max-width: 90%;
+        padding:40px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        margin:40px auto;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+       .progress-bar {
+        width: 100%;
+        height: 15px;
+        background: #ddd;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 30px;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(to right, #00bcd4, #0097a7);
+        width: 0;
+    }
+
+    .question-box {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+    }
+
+    .answers button {
+        width: 100%;
+        margin: 8px 0;
+        padding: 15px;
+        border: none;
+        border-radius: 8px;
+        background: #e0f7fa;
+        cursor: pointer;
+        text-align: left;
+        word-wrap: break-word;
+    }
+
+    .answers button:hover {
+        background: #b2ebf2;
+    }
+
+    .selected {
+        background: #80deea !important;
+        border:2px solid #0097a7;
+    }
+
+    .correct {
+        background: #c8e6c9 !important;
+    }
+
+    .wrong {
+        background: #ffcdd2 !important;
+    }
+
+    .start-btn {
+        margin-top: 25px;
+        padding: 15px 30px;
+        background: #00bcd4;
+        color: white;
+        border:none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor:pointer;
+    }
+
+    .start-btn:hover {
+        background: #0097a7;
+    }
+
+    .question-box {
+        display:none;
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        margin-top:30px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .answers button{
+        width: 100%;
+        margin: 8px 0;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background: #e0f7fa;
+        cursor:pointer;
+        text-align:left;
+    }
+
+    .answers button:hover{
+        background: #b2ebf2;
+    }
+
+    .next-btn {
+        margin-top: 20px;
+        padding: 12px 20px;
+        background: #00bcd4;
+        color: white;
+        border: none;
+        border-radius: 8px;
+    }
+
+    .back-btn {
+        margin-top:10px;
+        margin-left:10px;
+        padding: 12px 20px;
+        background: #6c757d;
+        color: white;
+        border:none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .popup-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.6);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 999;
+    }
+
+    .popup-box {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        text-align: center;
+        width: 300px;
+    }
+
+    .popup-btn {
+        margin-top: 15px;
+        padding: 10px 20px;
+        background: #00bcd4;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    .result,
+    .analytics {
+        display:block;
+        width:100%;
+        margin-top: 20px;
+    }
+
+        .start-modules-btn{
+            display:inline-block;
+            margin-top:25px;
+            padding:15px 30px;
+
+            background:#00bcd4;
+            color:white;
+
+            text-decoration:none;
+            border-radius:8px;
+            font-size:16px;
+            font-weight:bold;
+        }
+
+        .start-modules-btn:hover{
+            background:#0097a7;
+        }
+
+        .back-btn {
+            margin-top: 10px;
+            margin-left: 10px;
+            padding: 12px 20px;
+            background: #6c757d;
+            color:white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .modern-popup {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            width: 320px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modern-popup h2 {
+            margin-bottom: 10px;
+        }
+
+        .modern-popup p {
+          color: #666;
+        font-size: 14px;
+        }
+
+        .modern-btn {
+         margin-top: 20px;
+        padding: 12px;
+        width: 100%;
+        border: none;
+        border-radius: 8px;
+        background: linear-gradient(to right, #00bcd4, #0097a7);
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        }
+
+        .modern-btn:hover{
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+    body{
+        flex-direction: column;
+        display: block;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height:auto;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: flex-start;
+        padding: 8px 10px;
+    }
+
+    .sidebar h2 {
+        display: none;
+    }
+
+    .sidebar a {
+        margin: 0px;
+        padding: 6px;
+        font-size: 12px;
+    }
+
+    .container {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .module-box {
+        font-size: 14px;
+    }
+
+    .continue-btn {
+        width: 100%;
+        text-align: center;
+        padding: 15px;
+    } 
+}
+
+    </style>
+    </head>
+
+    <body>
+
+    <div class="sidebar">
+    <h2>Menu</h2>
+    <a href="/">Home</a>
+    <a href="/progress">My Progress</a>
+    <a href="/startpage">Modules</a>
+    <a href="/detector">SMS Detector</a>
+</div>
+
+<div class="container">
+
+    <div id="introBox" class="intro"> 
+    <h1>Pre-Assessment Quiz</h1>
+
+    <p style="color: #666; margin-bottom: 10px;">
+        Quick check before you start learning
+        </p>
+
+        <p style="margin-bottom: 15px;">
+            Answer a few questions to see your current awareness of smishing attacks.
+        </p>
+
+    <p style="font-size: 14px; color: #888; margin-bottom: 25px;">
+        20 questions 
+    </p>
+
+    <input
+    type="text"
+    id="userName"
+    placeholder="Enter your full name"
+    style ="padding:12px; width:80%;max-width:300px; margin-top:15px; border-radius:8px; border:1px solid #ccc;"
+    >
+
+
+    <button onclick="startQuiz()" class="start-btn">
+            Begin Assessment
+        </button>
+        </div>
+
+        <div id="quizContainer" style="display:none">
+            <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div id="errorPopup" class="popup-overlay">
+            <div class="popup-box">
+                <h2>Please select an answer</h2>
+                <button onclick="closeErrorPopup()" class="popup-btn">OK</button>
+            </div>
+        </div>
+
+    <div class="question-box"> 
+        <h3 id="question"></h3>
+        <div id="answers" class="answers"></div>
+
+
+        <button class="next-btn" onclick="nextQuestion()">
+            Next
+        </button>
+        <button id="backBtn" class="back-btn" onclick="previousQuestion()">
+            Back
+        </button>
+        </div>
+    </div>
+
+    <div id="result" class="result"></div>
+    <div id="analytics" class="analytics"></div>
+
+    <div id ="namePopup" class="popup-overlay">
+            <div class="modern-popup">
+                <h2> Please enter your name</h2>
+                <p> You need to enter your name before starting the quiz</p>
+                <button onclick="closeNamePopup()" class="modern-btn">OK</button>
+            </div>
+        </div>
+
+<script>
+
+    //QUIZ QUESTIONS 
+    const questions = [
+        {q:"What statement BEST describes smishing?", options:["Sending malicious emails to steal data","Using SMS messages to trick users into sharing information", "Hacking devices through WIFI networks","Installing viruses through apps"], answer:1, module:1},
+        {q:"You received a text from your “bank” claiming your account has been locked and you must click the link immediately. What is the biggest red flag?", options:["It creates urgency","It mentions your bank", "It includes a suspicious link", "It comes from a known organisation"], answer:0, module:1},
+        {q:"Why is smishing often more effective than phishing?", options:["Phones are easier to hack", "Text messages feel more personal and urgent", "SMS cannot be filtered","Emails are less secure"],answer:1,module:1},
+        {q:"What is the goal of a smishing attack?", options:["Crash your Phone", "Slow down your device","Steal sensitive information", "Send spam messages"],answer:2, module:1},
+        {q:"Which of these is MOST likely to be a legit message?", options:["Click this link to verify your account now","URGENT: Your account is suspended!","You've won a prize! Claim now!","We detected unusual activity. Please log in via your official banking app."], answer:3, module:1},
+        {q:"Which scenario BEST represents a smishing attack?", options:["A random system error message", "A text asking you to verify bank details via a link", "A slow internet connection", "A phone battery warning"], answer:1, module:1},
+        {q:"Why is smishing considered a form of social engineering?", options:["It manipulates users into acting"," It uses software to hack devices","It encrypts personal data","It blocks any network access "],answer:0,module:1},
+
+        {q:"A message pretends to be from Royal Mail asking you to pay a small fee. This is an example of:", options:["Malware injection", "Brute force attack", "Impersonation", "Encryption"],answer:2, module:2},
+        {q:"You missed a delivery. Pay £1.50 now to reschedule.” Why is this effective?", options:["It uses urgency and appears low risk", "It uses technical hacking", "It encrypts your data", "It blocks your device"],answer:0, module:2},
+        {q:"Which technique relies MOST on manipulating emotions such as fear or panic?", options: ["Malware", "Impersonation", "Encryption","Fear and urgency tactics"],answer:3,module:2},
+        {q:"Why do attackers use small payment fees?", options:["Easier to process", "Less suspicious to victims","Faster transaction","Required by banks"],answer:1,module:2},
+        {q:"Why are smishing attacks difficult to detect?", options:["They rely on software vulnerabilities","They use strong encryption", "They exploit human behaviour and trust", "They disable mobile networks"], answer:2, module:1},
+
+        {q:"Which is the strongest indicator of a smishing message?", options:["The messages contain a link", "The messages use your name", "Creates urgency and demand immediate action", "The message is short" ], answer:2, module:3},
+        {q: "You received this message: “Hey mum, I lost my phone. Message me on this number instead”. What should you do now?", options:["Send money", "Verify using another trusted contact method", "Ignore it completely", "Reply immediately"], answer:1, module:3},
+        {q: "Poor grammar in a text message suggests:", options:["It may be suspicious", "It is definitely safe", "It is harmless", "It is from a trusted organisation"], answer:0, module:3},
+        {q:"Which message is MOST suspicious?", options:["A message from your saved contact", "A notification from your banking app", "A message with no link", "A message containing a shortened link"], answer:3, module:3},
+
+        {q: "What should you do FIRST after receiving a suspicious message?", options:["Click the Link", "Reply to confirm", "Pause and assess the message", "Delete immediately"], answer:2, module:4},
+        {q: "Why should you NOT reply to a smishing message?", options:["It deletes the message", "It blocks the sender", "It confirms your number is active", "It costs money"], answer:2, module:4},
+        {q: "What is the UK number to report a scam message?", options:["999", "7726", "111", "101"], answer:1, module:4},
+        {q: "You accidentally clicked the suspicious link. What should you do now?", options:["Run a security check and change all passwords", "Turn your phone completely off", "Ignore it", "Reply to the sender"],answer:0, module:4}
+    ];
+
+    let current =0;
+    let score = 0;
+    let selected = null;
+    let userAnswers =[];
+
+    function startQuiz(){
+
+        let name = document.getElementById("userName").value.trim();
+
+        if(name === ""){
+            document.getElementById("namePopup").style.display ="flex";
+            return;
+        }
+
+        localStorage.setItem("quizUserName", name);
+
+    document.getElementById("introBox").style.display = "none";
+
+    document.getElementById("quizContainer").style.display = "block";
+
+    document.querySelector(".question-box").style.display = "block";
+
+    loadQuestion();
+    }
+
+    function loadQuestion(){
+
+    let q = questions[current];
+
+    document.getElementById("question").innerText = `Q${current+1}. ${q.q}`;
+
+    let html ="";
+
+    q.options.forEach((opt,i) =>{
+        html += `<button onclick="selectAnswer(${i}, this)">${opt}</button>`;
+    });
+
+    document.getElementById("answers").innerHTML =html;
+
+    let progress =((current+1)/questions.length)*100;
+    document.getElementById("progressFill").style.width = progress+"%";
+    
+    document.getElementById("backBtn").style.display =
+        current == 0 ? "none" : "inline-block";
+
+        if(userAnswers[current] !== undefined){
+
+            selected = userAnswers[current];
+
+            setTimeout(() => {
+                let buttons = document.querySelectorAll(".answers button");
+                buttons[selected].classList.add("selected");
+            }, 50);
+
+        }else {
+            selected = null;
+        }
+
+}
+
+    function selectAnswer(i, btn){
+
+        selected = i;
+
+        userAnswers[current]= i;
+
+        document.querySelectorAll(".answers button")
+            .forEach(b => b.classList.remove("selected"));
+
+        btn.classList.add("selected");
+    }
+
+    function nextQuestion() {
+
+        if(userAnswers[current] === undefined) {
+            document.getElementById("errorPopup").style.display = "flex";
+            return;
+        }
+
+        current++;
+
+        if(current < questions.length){
+            loadQuestion();
+        } else {
+            finishQuiz();
+        }
+    }
+
+    function previousQuestion(){
+
+        if(current > 0){
+
+            current--;
+
+            loadQuestion();
+
+            selected = userAnswers[current] ?? null;
+
+            document.getElementById("backBtn").style.display = 
+                current == 0 ? "none" : "inline-block";
+
+            let buttons = document.querySelectorAll(".answers button");
+
+            if(selected !== null){
+                buttons[selected].classList.add("selected");
+            }
+        }
+    }
+
+    function closeErrorPopup(){
+        document.getElementById("errorPopup").style.display = "none";
+    }
+
+    function closeNamePopup() {
+        document.getElementById("namePopup").style.display ="none";
+    }
+
+     function finishQuiz() {
+
+            score = 0;
+
+            let moduleScores = {
+                1:{correct:0,total:0},
+                2:{correct:0,total:0},
+                3:{correct:0,total:0},
+                4:{correct:0,total:0}
+            };
+
+            questions.forEach((q,i)=> {
+                
+                moduleScores[q.module].total++;
+
+                if(userAnswers[i] ===q.answer){
+                    score++;
+                    moduleScores[q.module].correct++;
+                }
+            });
+
+            let percent = Math.round((score/questions.length)*100);
+
+            document.querySelector(".question-box").style.display="none";
+            document.querySelector(".next-btn").style.display="none";
+
+            localStorage.removeItem("prequizScore");
+            localStorage.setItem("prequizScore",percent);
+
+            let resultHTML = 
+            `<h2>Final Score: ${score}/${questions.length} (${percent}%)</h2>`
+            ;
+
+            document.getElementById("result").innerHTML = resultHTML;
+    
+    
+    let feedback = "<h3>Performance Analysis</h3>";
+            
+            for(let m in moduleScores){
+
+                let data = moduleScores[m];
+
+                let p = Math.round((data.correct/data.total)*100);
+
+            let status =
+            p>=75 ? "Strong" :
+            p>=50 ? "Moderate" :
+            "Needs Improvement";
+
+            feedback += `<p>Module ${m}: ${p}% - ${status}</p>`;
+
+            }
+            feedback += `
+    <p><strong>Thank you for completing the assessment.</strong></p>
+
+    <a href="/startpage" class="start-modules-btn">
+        Start Modules
+    </a>
+`;
+            document.getElementById("analytics").style.display="block";
+            document.getElementById("analytics").innerHTML = feedback; 
+}
+
+    
+    </script>
+</body>
+</html>

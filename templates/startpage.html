@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Dashboard</title>
+<meta name="viewport" content ="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+}
+
+.progress {
+    height: 10px;
+    background: #ddd;
+    border-radius: 5px;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #00bcd4;
+    width: 0%;
+    border-radius: 5px;
+}
+
+.module-progress-fill {
+    height: 100%;
+    background: #00bcd4;
+    width: 0%;
+    border-radius: 5px;
+}
+
+.module {
+    position:relative;
+}
+
+.tick-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: green;
+    color: white;
+    font-size: 14px;
+    padding: 5px 8px;
+    border-radius: 50%;
+    display: none;
+}
+
+.module-progress-fill {
+    height: 100%;
+    background: #00bcd4;
+    width:0%;
+    border-radius: 5px;
+    transition: width 0.6s ease;
+}
+
+
+.sidebar {
+    width: 220px;
+    min-height: 100vh;
+    background: #0a192f;
+    color: white;
+    padding: 20px;
+    position:fixed;
+}
+
+.sidebar h2 {
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin: 15px 0;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.sidebar a:hover {
+    background: #00bcd4;
+}
+
+
+.main {
+    flex: 1;
+    padding: 30px;
+    margin-left: 260px;
+}
+
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.card h3 {
+    margin: 0;
+}
+
+.card p {
+    color: #666;
+}
+
+.modules {
+    margin-top: 30px;
+}
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.module {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.module:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1)
+}
+
+.progress {
+    height: 12px;
+    background: #ddd;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #00bcd4;
+    width: 0%;
+    border-radius: 5px;
+}
+
+.completed {
+    border-left: 5px solid #4caf50;
+}
+
+.close-btn {
+    margin-top: 10px;
+    background: gray;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+}
+
+.detector-banner{
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+
+    max-width: 650px;
+    margin: 30px auto;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.detector-banner h2{
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.detector-banner p{
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.detector-btn{
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+
+    background: #00bcd4;
+    color: white;
+
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.detector-btn:hover{
+    background: #0097a7;
+}
+
+.card:hover,
+.detector-card:hover,
+.module:hover{
+    transform: translateY(-3px);
+    transition: 0.3s;
+}
+
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height:100%;
+    background: rgba(0,0,0,0.6);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.popup-btn {
+    background: #00bcd4;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.popup-box {
+    background: #fff !important;
+    opacity: 1 !important;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+button {
+    background: #00bcd4;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #0097a7;
+}
+
+@media (max-width: 768px) {
+
+    body{
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto !important;
+        min-height:auto;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: flex-start;
+        padding: 8px 10px;
+    }
+
+    .sidebar h2 {
+        display: none;
+    }
+
+    .sidebar a {
+        margin: 0px;
+        padding: 6px;
+        font-size: 12px;
+    }
+
+    .container {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .module-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main {
+        margin-left:0;
+        padding: 20px;
+    }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>Menu</h2>
+    <a href="/">Home</a>
+    <a href="/progress">My Progress</a>
+    <a href="#">Modules</a>
+    <a href="/detector">SMS Detector</a>
+</div>
+
+<div class="main">
+
+<h1>Dashboard</h1>
+
+<h3>Your Progress </h3>
+<div class="progress">
+    <div id="overallProgress" class="progress-fill"></div>
+</div>
+
+<button onclick="resetProgress()">Reset Progress</button>
+
+<div id="resetPopup" class="popup-overlay" style="display: none;">
+    <div class="popup-box">
+        <h2>Reset Progress?</h2>
+        <p>Are you sure you want to reset your progress?</p>
+
+        <button onclick="confirmReset()" class="popup-btn">Reset</button>
+        <br><br>
+        <button onclick="closeResetPopup()" class="close-btn">Cancel </button>
+    </div>
+</div>
+
+<div class="stats">
+    <div class="card">
+        <h3 id="modulesCount">0</h3>
+        <p>Modules Completed</p>
+    </div>
+
+    <div class="card">
+        <h3 id="preQuizDisplay">--</h3>
+        <p>Pre Assessment Score</p>
+    </div>
+
+   <div class="card">
+        <h3 id="messageCount">0</h3>
+        <p>Messages Analysed</p>
+    </div>
+
+    <div class="card">
+        <h3 id="level">Beginner</h3>
+        <p>Awareness Level</p>
+    </div>
+</div>
+
+<div class="detector-banner">
+            <h2> Test an SMS Message</h2>
+            <p>Use the Smishing Detector to analyse suspicious text messages instantly.</p>
+
+            <a href="/detector" class="detector-btn">
+                Open Detection Tool
+            </a>
+        </div>
+
+<div class="modules">
+    <h2>Learning Modules</h2>
+
+    <div class="module-grid">
+
+        <a href="/module1" style = "text-decoration:none; color:inherit;">
+            <div class="module">
+                <div class="tick-badge">✔</div>
+
+                <h3>What is Smishing?</h3>
+                <p>Understand SMS phishing basics</p>
+                <p class="percent">0%</p>
+
+                <div class="progress">
+                    <div class="module-progress-fill"></div></div>
+            </div>
+        </a>
+
+         <a href="/module2" style = "text-decoration:none; color:inherit;">
+            <div class="module">
+                <div class="tick-badge">✔</div>
+                <h3>Smishing Attack Techniques</h3>
+                <p>Learn how scammers trick users</p>
+                <p class="percent">0%</p>
+                <div class="progress"><div class="module-progress-fill"></div></div>
+            </div>
+         </a>
+    
+        <a href="/module3" style = "text-decoration:none; color:inherit;">
+            <div class="module">
+                <div class="tick-badge">✔</div>
+                <h3>Identify Messages</h3>
+                <p>Spot suspicious SMS signs</p>
+                <p class="percent">0%</p>
+                <div class="progress"><div class="module-progress-fill"></div></div>
+            </div>
+        </a>
+
+        <a href="/module4" style = "text-decoration:none; color:inherit;">
+            <div class="module">
+                <div class="tick-badge">✔</div>
+                <h3>What To Do</h3>
+                <p>How to Respond Safely to Threats</p>
+                <p class="percent">0%</p>
+                <div class="progress"><div class="module-progress-fill"></div></div>
+            </div>
+        </a>
+    </div>
+
+<div id="quizPopup" class="popup-overlay" style="display:none;">
+    <div class="popup-box">
+        <h2> Congratulations!</h2>
+        <p> You have completed all learning modules.</p>
+        <p>Please take Final Assessment Quiz.</p>
+
+        <a href="/quiz">
+            <button class="popup-btn"> Take Final Quiz</button>
+        </a>
+        <br>
+
+        <button onclick="closePopup()" class="close-btn">Close</button>
+    </div>
+</div>
+
+<script>
+
+let progress = JSON.parse(localStorage.getItem("progress")) || [0,0,0,0];
+
+function completeModule(index) {
+    progress[index] = 100;
+    localStorage.setItem("progress", JSON.stringify(progress));
+    loadProgress();
+}
+function resetProgress() {
+    document.getElementById("resetPopup").style.display = "flex";
+    }
+
+function loadProgress() {
+    let modules = document.querySelectorAll(".module");
+    let bars = document.querySelectorAll(".module-progress-fill");
+    let percents = document.querySelectorAll(".percent");
+
+    let completed = 0;
+
+    let preQuiz = localStorage.getItem("prequizScore");
+
+    if(preQuiz !== null){
+        document.getElementById("preQuizDisplay").innerText = preQuiz + "%";
+}
+
+let progress = JSON.parse(localStorage.getItem("progress")) || [0,0,0,0];
+    progress.forEach((value, i) => {
+
+        if (bars[i]) {
+
+            bars[i].style.width = value + "%";
+            percents[i].innerText = value + "%";
+
+            let badge = modules[i].querySelector(".tick-badge");
+
+            if (value === 100) {
+                modules[i].classList.add("completed");
+
+                if (badge) {
+                    badge.style.display = "block";
+                }
+
+                completed++;
+
+            } else {
+                modules[i].classList.remove("completed");
+
+                if (badge) {
+                    badge.style.display ="none";
+                }
+            }
+        }
+    });
+
+    let analysed = localStorage.getItem("messagesAnalysed") || 0;
+    document.getElementById("messageCount").innerText = analysed;
+
+    document.getElementById("modulesCount").innerText = completed;
+
+    let total =progress.reduce ((a,b)=>a+b,0);
+    let percent = total / (progress.length *100) * 100;
+
+    document.getElementById("overallProgress").style.width = percent + "%";
+
+    let level = "Beginner";
+    if (completed >=2) level = "Intermediate";
+    if (completed === 4) level = "Expert";
+
+    document.getElementById("level").innerText = level;
+
+    if (completed == 4) {
+        document.getElementById("quizPopup").style.display = "flex";
+    }
+}
+
+function closeResetPopup() {
+    document.getElementById("resetPopup").style.display = "none";
+}
+
+function closePopup(){
+    document.getElementById("quizPopup").style.display ="none";
+}
+
+function confirmReset() {
+    localStorage.setItem("progress", JSON.stringify([0,0,0,0]));
+    localStorage.removeItem("prequizScore");
+    localStorage.setItem("messagesAnalysed", "0");
+
+    progress = [0,0,0,0];
+
+    loadProgress();
+    closeResetPopup();
+}
+
+window.onload = function() {
+    loadProgress();
+
+}
+
+</script>
+
+</body>
+</html>
